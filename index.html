@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EatFit</title>
+<meta name="claude:search" content="EatFit, a website for planning balanced Indian meals, veg and non-veg. People sign up or log in, fill in a short form about their body, goal and food, then choose breakfast, lunch and dinner for today or for a week from Sunday to Saturday, with photos, calories and macros for 60 meals. Bold green and red halves with big round plates of food and painted-sign lettering; green for veg, red for non-veg. A meal planner in the style of a food ordering site.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Shrikhand&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="images/logo.svg" type="image/svg+xml">
+</head>
+<body data-category="veg">
+
+<!-- The logo and small icons, drawn once here and reused on every page -->
+<svg hidden>
+  <symbol id="i-logo" viewBox="0 0 64 64" fill="currentColor"><path d="M6 34h52a26 26 0 0 1-15 23.6V60H21v-2.4A26 26 0 0 1 6 34z"/><path d="M30.5 29C17 29 11 21 11 9c13 0 19.5 7 19.5 20z"/><path d="M34 29c0-14 6-23 19-25 1 14-5 24-19 25z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5l-7 7 7 7"/></symbol>
+  <symbol id="i-breakfast" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19h20M6 19a6 6 0 0 1 12 0M12 3v5M9 5.5 12 3l3 2.5M4 11l1.5 1.5M20 11l-1.5 1.5"/></symbol>
+  <symbol id="i-lunch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+  <symbol id="i-dinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.500z"/></symbol>
+</svg>
+
+<header class="bar" id="bar" hidden>
+  <div class="wrap">
+    <a class="logo" href="#plans"><svg class="mark" aria-hidden="true"><use href="#i-logo"/></svg>EatFit</a>
+    <a class="button light" id="bar-account" href="#account">My account</a>
+  </div>
+</header>
+
+<!-- The coloured halves and big plates behind the simple pages -->
+<div id="backdrop" aria-hidden="true" hidden>
+  <div class="half one"><i class="plate"></i></div>
+  <div class="half two"><i class="plate"></i></div>
+</div>
+
+<p id="notice" role="alert"></p>
+<main>
+  <!-- First page: only sign up and log in -->
+  <section data-view="home" class="center" hidden>
+    <div class="round">
+      <h1 class="brand" tabindex="-1"><svg class="mark" aria-hidden="true"><use href="#i-logo"/></svg>EatFit</h1>
+      <p>Balanced Indian meals for your goal</p>
+      <a class="button" href="#signup">Sign up</a>
+      <a class="button plain" href="#login">Log in</a>
+    </div>
+  </section>
+
+  <!-- Sign up or log in -->
+  <section data-view="login" class="form-page" hidden>
+    <a class="back" href="#home"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>Back</a>
+    <a class="brand" href="#home"><svg class="mark" aria-hidden="true"><use href="#i-logo"/></svg>EatFit</a>
+    <h1 id="login-title" tabindex="-1">Create your account</h1>
+    <form id="signup-form" novalidate>
+      <label for="phone">WhatsApp number</label>
+      <div class="prefixed"><span>+91</span><input id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="98765 43210" aria-describedby="phone-error"></div>
+      <p class="error" id="phone-error"></p>
+
+      <label for="email">Email ID</label>
+      <input id="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="email-error">
+      <p class="error" id="email-error"></p>
+
+      <label for="new-password">Create a password</label>
+      <div class="secret"><input id="new-password" type="password" autocomplete="new-password" aria-describedby="new-password-error"><button type="button" data-shows="new-password">Show</button></div>
+      <p class="hint">At least 8 characters</p>
+      <p class="error" id="new-password-error"></p>
+
+      <p class="error" id="signup-error" role="alert"></p>
+      <button class="button" type="submit">Continue</button>
+    </form>
+
+    <form id="signin-form" novalidate hidden>
+      <label for="who">Email ID or WhatsApp number</label>
+      <input id="who" type="text" autocomplete="username" aria-describedby="signin-error">
+
+      <label for="password">Password</label>
+      <div class="secret"><input id="password" type="password" autocomplete="current-password" aria-describedby="signin-error"><button type="button" data-shows="password">Show</button></div>
+
+      <p class="error" id="signin-error" role="alert"></p>
+      <button class="button" type="submit">Log in</button>
+    </form>
+    <p class="swap" id="to-login">Already have an account? <a href="#login">Log in</a></p>
+    <p class="swap" id="to-signup" hidden>New here? <a href="#signup">Sign up</a></p>
+    <p class="note">This is a test version. Your account is saved only in this browser and isn't sent to EatFit, so please don't use a password you use elsewhere.</p>
+  </section>
+
+  <!-- Details -->
+  <section data-view="details" class="page narrow" hidden>
+    <div class="top">
+      <a class="back" id="details-back" href="#account"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>Back</a>
+      <h1 tabindex="-1">Tell us about you</h1>
+      <p>We'll use this to suggest meals for your goal. It's saved only in this browser for now.</p>
+      <i class="plate"></i>
+    </div>
+    <form id="details-form" novalidate>
+      <h2>About you</h2>
+      <label for="name">Your name</label>
+      <input id="name" type="text" autocomplete="name" aria-describedby="name-error">
+      <p class="error" id="name-error"></p>
+
+      <fieldset>
+        <legend>Male or female</legend>
+        <div class="choices two">
+          <label><input type="radio" name="sex" id="sex-male" value="male"><span>Male</span></label>
+          <label><input type="radio" name="sex" id="sex-female" value="female"><span>Female</span></label>
+        </div>
+        <p class="error" id="sex-error"></p>
+      </fieldset>
+
+      <label for="age">Age</label>
+      <input id="age" type="text" inputmode="numeric" placeholder="28" aria-describedby="age-error">
+      <p class="error" id="age-error"></p>
+
+      <div class="pair">
+        <div>
+          <label for="weight">Weight (kg)</label>
+          <input id="weight" type="text" inputmode="decimal" placeholder="65" aria-describedby="weight-error">
+          <p class="error" id="weight-error"></p>
+        </div>
+        <div>
+          <div class="label-row">
+            <label for="height-unit">Height in</label>
+            <select id="height-unit"><option value="cm">cm</option><option value="ft">feet</option></select>
+          </div>
+          <div id="height-cm"><input id="cm" type="text" inputmode="decimal" placeholder="170" aria-label="Height in centimetres" aria-describedby="height-error"></div>
+          <div id="height-ft" class="pair" hidden>
+            <input id="feet" type="text" inputmode="numeric" placeholder="5 ft" aria-label="Feet" aria-describedby="height-error">
+            <input id="inches" type="text" inputmode="decimal" placeholder="7 in" aria-label="Inches" aria-describedby="height-error">
+          </div>
+          <p class="error" id="height-error"></p>
+        </div>
+      </div>
+
+      <h2>Your goal</h2>
+      <fieldset>
+        <legend>What do you want to do?</legend>
+        <div class="choices">
+          <label><input type="radio" name="goal" id="goal-gain" value="gain"><span>Gain weight<small>Build muscle</small></span></label>
+          <label><input type="radio" name="goal" id="goal-lose" value="lose"><span>Lose weight<small>Keep muscle</small></span></label>
+          <label><input type="radio" name="goal" id="goal-maintain" value="maintain"><span>Maintain<small>Stay the same</small></span></label>
+        </div>
+        <p class="error" id="goal-error"></p>
+      </fieldset>
+
+      <div id="target-box" hidden>
+        <label for="target">Target weight in kg (optional)</label>
+        <input id="target" type="text" inputmode="decimal" aria-describedby="target-error">
+        <p class="error" id="target-error"></p>
+      </div>
+
+      <h2>Your day</h2>
+
+      <div class="pair">
+        <div>
+          <label for="sleep">I sleep at</label>
+          <input id="sleep" type="time" aria-describedby="times-error">
+        </div>
+        <div>
+          <label for="wake">I wake up at</label>
+          <input id="wake" type="time" aria-describedby="times-error">
+        </div>
+      </div>
+      <p class="error" id="times-error"></p>
+
+      <label for="job">Profession</label>
+      <input id="job" type="text" list="jobs" autocomplete="organization-title" placeholder="Student, teacher, driver" aria-describedby="job-error">
+      <datalist id="jobs"><option>Student</option><option>Office job</option><option>Software engineer</option><option>Teacher</option><option>Doctor</option><option>Nurse</option><option>Business owner</option><option>Shopkeeper</option><option>Driver</option><option>Farmer</option><option>Construction worker</option><option>Fitness trainer</option><option>Homemaker</option><option>Retired</option></datalist>
+      <p class="error" id="job-error"></p>
+
+      <fieldset>
+        <legend>How active are you?</legend>
+        <div class="choices two">
+          <label><input type="radio" name="activity" id="activity-low" value="low"><span>Mostly sitting<small>Little or no exercise</small></span></label>
+          <label><input type="radio" name="activity" id="activity-light" value="light"><span>Lightly active<small>Exercise 1 to 3 days a week</small></span></label>
+          <label><input type="radio" name="activity" id="activity-medium" value="medium"><span>Active<small>Exercise 4 to 5 days a week</small></span></label>
+          <label><input type="radio" name="activity" id="activity-high" value="high"><span>Very active<small>Daily training or physical work</small></span></label>
+        </div>
+        <p class="error" id="activity-error"></p>
+      </fieldset>
+
+      <h2>Your food</h2>
+      <fieldset>
+        <legend>Food preference</legend>
+        <div class="choices two">
+          <label class="veg"><input type="radio" name="food" id="food-veg" value="veg"><span>Veg</span></label>
+          <label class="nonveg"><input type="radio" name="food" id="food-nonveg" value="nonveg"><span>Non-veg</span></label>
+        </div>
+        <p class="error" id="food-error"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Any allergies? (optional)</legend>
+        <div class="chips">
+          <label><input type="checkbox" name="allergy" id="allergy-milk" value="milk"><span>Milk</span></label>
+          <label><input type="checkbox" name="allergy" id="allergy-wheat" value="wheat"><span>Wheat</span></label>
+          <label><input type="checkbox" name="allergy" id="allergy-peanut" value="peanut"><span>Peanuts</span></label>
+          <label><input type="checkbox" name="allergy" id="allergy-nuts" value="nuts"><span>Cashews and nuts</span></label>
+          <label><input type="checkbox" name="allergy" id="allergy-soya" value="soya"><span>Soya</span></label>
+          <label><input type="checkbox" name="allergy" id="allergy-egg" value="egg"><span>Eggs</span></label>
+          <label><input type="checkbox" name="allergy" id="allergy-fish" value="fish"><span>Fish</span></label>
+          <label><input type="checkbox" name="allergy" id="allergy-prawns" value="prawns"><span>Prawns</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Any health conditions? (optional)</legend>
+        <div class="chips">
+          <label><input type="checkbox" name="health" id="health-diabetes" value="diabetes"><span>Diabetes</span></label>
+          <label><input type="checkbox" name="health" id="health-bp" value="bp"><span>High blood pressure</span></label>
+          <label><input type="checkbox" name="health" id="health-cholesterol" value="cholesterol"><span>High cholesterol</span></label>
+          <label><input type="checkbox" name="health" id="health-kidney" value="kidney"><span>Kidney problem</span></label>
+          <label><input type="checkbox" name="health" id="health-pregnant" value="pregnant"><span>Pregnant or breastfeeding</span></label>
+        </div>
+      </fieldset>
+
+      <p class="error" id="details-error" role="alert"></p>
+      <button class="button" type="submit">Save my details</button>
+    </form>
+  </section>
+
+  <!-- Greeting after signing up or logging in -->
+  <section data-view="welcome" class="center" hidden>
+    <div class="box">
+      <i class="plate"></i>
+      <h1 id="thanks" tabindex="-1"></h1>
+      <p>We're happy to have you with us.</p>
+      <a class="button" href="#plans">OK</a>
+    </div>
+  </section>
+
+  <!-- The three kinds of planning -->
+  <section data-view="plans" class="center" hidden>
+    <h1 tabindex="-1">Plan your meals</h1>
+    <div class="squares">
+      <a class="daily" href="#daily"><i class="plate"></i><strong>Daily planning</strong><span>Choose today's meals</span></a>
+      <a class="weekly" href="#weekly"><i class="plate"></i><strong>Weekly planning</strong><span>Sunday to Saturday</span></a>
+      <div class="soon"><i class="plate"></i><strong>Monthly planning</strong><span>Coming soon</span></div>
+    </div>
+  </section>
+
+  <!-- Daily planning -->
+  <section data-view="daily" class="page" hidden>
+    <div class="top">
+      <a class="back" href="#plans"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>Back</a>
+      <h1 tabindex="-1">Daily planning</h1>
+      <p id="today"></p>
+      <i class="plate"></i>
+    </div>
+    <div id="day"></div>
+  </section>
+
+  <!-- Weekly planning -->
+  <section data-view="weekly" class="page" hidden>
+    <div class="top">
+      <a class="back" href="#plans"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>Back</a>
+      <h1 tabindex="-1">Weekly planning</h1>
+      <div class="switch" id="weeks" role="group" aria-label="Week">
+        <button type="button" data-week="0">This week</button>
+        <button type="button" data-week="1">Next week</button>
+      </div>
+      <i class="plate"></i>
+    </div>
+    <p id="week-status"></p>
+    <div id="week"></div>
+  </section>
+
+  <!-- Choosing one meal -->
+  <section data-view="pick" class="page" hidden>
+    <div class="top">
+      <a class="back" id="pick-back" href="#daily"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>Back</a>
+      <h1 id="pick-title" tabindex="-1"></h1>
+      <p id="pick-date"></p>
+      <div class="switch" id="categories" role="group" aria-label="Food category">
+        <button type="button" data-category="veg">Veg</button>
+        <button type="button" data-category="nonveg">Non-veg</button>
+      </div>
+      <i class="plate"></i>
+    </div>
+    <p class="warning" id="none" hidden>None of these meals suit your allergies yet. We're sorry about that.</p>
+    <ul id="meals"></ul>
+  </section>
+
+  <!-- Account -->
+  <section data-view="account" class="page narrow" hidden>
+    <div class="top">
+      <a class="back" href="#plans"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>Back</a>
+      <h1 id="hello" tabindex="-1"></h1>
+      <p>Your details are saved in this browser.</p>
+      <i class="plate"></i>
+    </div>
+    <dl class="summary" id="summary"></dl>
+    <p class="actions">
+      <a class="button" href="#plans">Plan my meals</a>
+      <a class="button plain" href="#details">Edit details</a>
+      <button class="button plain" type="button" data-logout>Log out</button>
+    </p>
+  </section>
+</main>
+
+<footer id="foot" hidden>
+  <div class="wrap">
+    <p>Calories and macros are estimates for one serving, and carbs do not include fibre. Photos are for illustration.</p>
+  </div>
+</footer>
+<script src="data/foods.js"></script>
+<script src="data/meals.js"></script>
+<script src="js/nutrition.js"></script>
+<script src="js/accounts.js"></script>
+<script src="js/planner.js"></script>
+<script src="js/forms.js"></script>
+<script src="js/app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
